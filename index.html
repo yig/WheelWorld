@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WheelWorld</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="sidebar">
+      <div id="logo">⚙ WheelWorld</div>
+
+      <div id="mode-panel">
+        <button id="btn-editor" class="mode-btn active">🔧 Build</button>
+        <button id="btn-pilot" class="mode-btn">🎮 Pilot</button>
+      </div>
+
+      <div id="palette-section">
+        <div class="section-title">CHASSIS</div>
+        <div class="palette-item" data-part="chassis_s">
+          <div class="part-icon chassis-icon sm"></div>
+          <span>Small</span>
+        </div>
+        <div class="palette-item" data-part="chassis_m">
+          <div class="part-icon chassis-icon md"></div>
+          <span>Medium</span>
+        </div>
+        <div class="palette-item" data-part="chassis_l">
+          <div class="part-icon chassis-icon lg"></div>
+          <span>Large</span>
+        </div>
+
+        <div class="section-title">WHEELS</div>
+        <div class="palette-item" data-part="wheel">
+          <div class="part-icon wheel-icon"></div>
+          <span>Wheel</span>
+        </div>
+        <div class="palette-item" data-part="drive_wheel">
+          <div class="part-icon wheel-icon drive"></div>
+          <span>Drive</span>
+        </div>
+        <div class="palette-item" data-part="steer_wheel">
+          <div class="part-icon wheel-icon steer"></div>
+          <span>Steer</span>
+        </div>
+        <div class="palette-item" data-part="drive_steer_wheel">
+          <div class="part-icon wheel-icon drive steer"></div>
+          <span>Drive+Steer</span>
+        </div>
+
+        <div class="section-title">OBSTACLES</div>
+        <div class="palette-item" data-part="obstacle_box">
+          <div class="part-icon obstacle-icon box"></div>
+          <span>Box</span>
+        </div>
+        <div class="palette-item" data-part="obstacle_wall">
+          <div class="part-icon obstacle-icon wall"></div>
+          <span>Wall</span>
+        </div>
+      </div>
+
+      <div id="editor-actions">
+        <button id="btn-connect" class="action-btn">🔗 Connect Mode</button>
+        <button id="btn-delete" class="action-btn danger">🗑 Delete Selected</button>
+        <button id="btn-clear" class="action-btn danger">✕ Clear All</button>
+      </div>
+
+      <div id="controls-help">
+        <div class="section-title">CONTROLS</div>
+        <div id="help-editor" class="help-text">
+          <div>Click palette → place part</div>
+          <div>Snap to connection points</div>
+          <div>Right-click to delete</div>
+          <div><kbd>C</kbd> Connect mode</div>
+          <div><kbd>Esc</kbd> Cancel / Deselect</div>
+          <div><kbd>P</kbd> Switch to Pilot</div>
+        </div>
+        <div id="help-pilot" class="help-text hidden">
+          <div>Click vehicle to pilot</div>
+          <div><kbd>W/↑</kbd> Throttle</div>
+          <div><kbd>S/↓</kbd> Brake/Reverse</div>
+          <div><kbd>A/D</kbd> Steer</div>
+          <div><kbd>Esc</kbd> Back to Build</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="canvas-container">
+      <canvas id="canvas"></canvas>
+      <div id="hud">
+        <div id="hud-mode">BUILD MODE</div>
+        <div id="hud-info"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script src="src/config.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/parts.js"></script>
+  <script src="src/physics.js"></script>
+  <script src="src/vehicle.js"></script>
+  <script src="src/editor.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/game.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
